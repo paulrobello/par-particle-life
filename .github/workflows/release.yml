@@ -5,20 +5,24 @@ name: Release and Deploy
 # 2. Publishes the library to crates.io
 
 on:
+  # Manual dispatch only. `workflow_dispatch` accepts no `branches:` key —
+  # an attempt to add one makes GitHub reject the whole workflow at parse
+  # time. The ARC-046 default-branch gate lives in the changelog-guard job
+  # below (first step), which every release job transitively `needs:`.
   workflow_dispatch:
-    # ARC-046: gate manual releases to the default branch — only `main`
-    # may ship a release. (Tag-based triggers can be added later.)
-    branches:
-      - main
 
 permissions:
   contents: write
   id-token: write
 
 jobs:
-  # ARC-046: pre-flight — confirm CHANGELOG.md has a section for the
-  # version we are about to release, so a manual dispatch can never ship
-  # a release without corresponding release notes.
+  # ARC-046: gatekeeper for the whole release pipeline — (1) only `main`
+  # may ship a release: an explicit ref check fails loudly on any other
+  # ref (there is no `branches:` filter on `workflow_dispatch`), and
+  # (2) CHANGELOG.md must have a section for the version we are about to
+  # release, so a manual dispatch can never ship a release without
+  # corresponding release notes. Every downstream job transitively `needs:`
+  # this job, so a failure here skips the entire release.
   changelog-guard:
     name: CHANGELOG / version cross-check
     runs-on: ubuntu-latest
@@ -27,6 +31,16 @@ jobs:
       version: ${{ steps.version.outputs.version }}
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+
+      # ARC-046: fail the job on any non-main ref. A failed `needs:` makes
+      # GitHub Actions skip every dependent release job.
+      - name: ARC-046 — refuse to release from anything but main
+        run: |
+          if [ "${GITHUB_REF}" != "refs/heads/main" ]; then
+            echo "::error::ARC-046: releases may only be dispatched from refs/heads/main (got ${GITHUB_REF})."
+            exit 1
+          fi
+          echo "ARC-046 gate passed: ref is ${GITHUB_REF}."
 
       - name: Install Rust toolchain
         uses: dtolnay/rust-toolchain@4cda84d5c5c54efe2404f9d843567869ab1699d4 # stable
@@ -49,7 +63,6 @@ jobs:
           fi
           echo "CHANGELOG.md has a section for ${VERSION}."
 
-jobs:
   # Build binaries for multiple platforms
   build-binaries:
     name: Build binary - ${{ matrix.name }}
