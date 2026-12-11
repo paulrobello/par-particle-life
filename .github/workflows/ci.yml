@@ -119,13 +119,15 @@ jobs:
       with:
         tool: cargo-audit
 
-    # The four --ignore IDs are transitive and not reachable from app input
-    # today (build-time via wayland/winit/image). Tracked with dated comments
-    # in deny.toml — re-evaluate when upstreams publish fixes.
+    # The three --ignore IDs are maintenance-status (unmaintained) advisories
+    # with no fixed upgrade: paste (via image/exr), ttf-parser (Linux winit font
+    # stack) and chrono (direct, filename timestamps only). All vulnerability
+    # advisories (url, webbrowser, rustix, quick-xml) were resolved by lock
+    # upgrades on 2026-12-11. Tracked with dated exposure comments in deny.toml
+    # — re-evaluate when upstreams move off these crates.
     - name: Run cargo audit
       run: |
         cargo audit --deny warnings \
-          --ignore RUSTSEC-2026-0195 \
-          --ignore RUSTSEC-2026-0194 \
+          --ignore RUSTSEC-2024-0436 \
           --ignore RUSTSEC-2026-0192 \
-          --ignore RUSTSEC-2024-0436
+          --ignore RUSTSEC-2026-0543
