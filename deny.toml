@@ -9,18 +9,27 @@
 [advisories]
 # Fetch the advisory database from the canonical RustSec source.
 db-urls = ["https://github.com/rustsec/advisory-db"]
-# Transitive advisories not reachable from app input today.
-# Verified 2026-07-20 against Cargo.lock (par-particle-life v0.3.0).
-# Re-evaluate when upstream winit / wayland / image publish fixed versions.
+# Maintenance-status advisories with no fixed upgrade available.
+# Re-verified 2026-12-11 against Cargo.lock (par-particle-life v0.3.0,
+# card 01a25b0076127060b1f97c26f32924c1): every vulnerability advisory is
+# resolved by lock upgrades (url 2.5.9, webbrowser 1.2.8, rustix 1.1.6,
+# quick-xml 0.41.0 via wayland-scanner 0.31.11); the three remaining IDs are
+# unmaintained warnings. Re-evaluate when upstreams move off these crates.
 ignore = [
-    # quick-xml 0.39.4 — pulled in build-time via wayland (winit -> ... ).
-    # Not in the runtime dependency closure of any code path that parses XML.
-    "RUSTSEC-2026-0195",  # memory-exhaustion DoS in NsReader
-    "RUSTSEC-2026-0194",  # quadratic attr-duplicate check
-    # ttf-parser 0.25.1 — transitive via winit; unmaintained advisory only.
-    "RUSTSEC-2026-0192",
-    # paste 1.0.15 — transitive via image; unmaintained advisory only.
+    # paste 1.0.15 — transitive via pulp / rav1e behind image's exr encoder;
+    # compile-time proc-macro helper, not reachable from app input.
+    # Unmaintained advisory, no fixed upgrade.
     "RUSTSEC-2024-0436",
+    # ttf-parser 0.25.1 — transitive via owned_ttf_parser / ab_glyph in the
+    # Linux winit font stack; compile-time glyph metrics only, not reachable
+    # from app input. Unmaintained advisory, no fixed upgrade.
+    "RUSTSEC-2026-0192",
+    # chrono 0.4.46 — DIRECT dependency, used only for `Local::now().format()`
+    # timestamp strings on recording/screenshot filenames (src/app/handler/
+    # recording.rs, render.rs); no untrusted date input is parsed.
+    # Unmaintained advisory, no fixed upgrade; a migration to `time` is a code
+    # change outside the dependency-audit pass.
+    "RUSTSEC-2026-0543",
 ]
 yanked = "deny"
 
