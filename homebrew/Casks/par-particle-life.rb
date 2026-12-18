@@ -1,14 +1,9 @@
 cask "par-particle-life" do
 arch arm: "aarch64", intel: "x86_64"
 
-# NOTE: The version and sha256 below are placeholders. The
-# publish-homebrew-cask-core.yml workflow rewrites this file in full on every
-# release, computing the real sha256 from the just-uploaded macOS zip assets
-# and replacing both `version` and the `sha256 arm:/intel:` pairs. Do not edit
-# them by hand unless you are intentionally cutting a manual release.
 version "0.4.0"
-sha256 arm:   "0000000000000000000000000000000000000000000000000000000000000000",
-       intel: "0000000000000000000000000000000000000000000000000000000000000000"
+sha256 arm:   "8e394e4b00278c8d0b4fa8607ce4847f1fbcbb7404773b167bc66b9ec50a9d3a",
+       intel: "b9f4f5043240af301a983c4400962936b79d55712fe9906595c87976ff8611f5"
 
 url "https://github.com/paulrobello/par-particle-life/releases/download/v#{version}/par-particle-life-macos-#{arch}.zip"
 name "par-particle-life"
