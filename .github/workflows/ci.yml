@@ -13,7 +13,7 @@ jobs:
   test:
     name: Test - ${{ matrix.os }}
     runs-on: ${{ matrix.os }}
-    timeout-minutes: 15
+    timeout-minutes: 30  # wgpu 30 + egui 0.38 cold builds exceed 15m on macOS/Windows runners (run 50227350679)
     strategy:
       fail-fast: false
       matrix:

@@ -67,7 +67,7 @@ jobs:
   build-binaries:
     name: Build binary - ${{ matrix.name }}
     runs-on: ${{ matrix.os }}
-    timeout-minutes: 20
+    timeout-minutes: 35  # cold wgpu 30 builds on hosted runners need more than 20m
     needs: [changelog-guard]
     strategy:
       fail-fast: false
