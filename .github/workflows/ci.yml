@@ -21,11 +21,11 @@ jobs:
 
     steps:
     # actions/checkout v6 — SHA-pinned per ARC-031 / SEC-008.
-    - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+    - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
 
     # dtolnay/rust-toolchain stable — SHA-pinned per ARC-031 / SEC-008.
     - name: Install Rust toolchain
-      uses: dtolnay/rust-toolchain@4cda84d5c5c54efe2404f9d843567869ab1699d4 # stable
+      uses: dtolnay/rust-toolchain@e3de266d830a87de7ef0d2a8fd0427848d6e58f1 # stable
 
     - name: Install Linux dependencies
       if: runner.os == 'Linux'
@@ -35,19 +35,19 @@ jobs:
 
     # actions/cache v5 — SHA-pinned per ARC-031 / SEC-008.
     - name: Cache cargo registry
-      uses: actions/cache@caa296126883cff596d87d8935842f9db880ef25 # v5
+      uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
       with:
         path: ~/.cargo/registry
         key: ${{ runner.os }}-cargo-registry-${{ hashFiles('**/Cargo.lock') }}
 
     - name: Cache cargo index
-      uses: actions/cache@caa296126883cff596d87d8935842f9db880ef25 # v5
+      uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
       with:
         path: ~/.cargo/git
         key: ${{ runner.os }}-cargo-index-${{ hashFiles('**/Cargo.lock') }}
 
     - name: Cache target directory
-      uses: actions/cache@caa296126883cff596d87d8935842f9db880ef25 # v5
+      uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
       with:
         path: target
         key: ${{ runner.os }}-cargo-build-target-${{ hashFiles('**/Cargo.lock') }}
@@ -65,10 +65,10 @@ jobs:
     timeout-minutes: 15
 
     steps:
-    - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+    - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
 
     - name: Install Rust toolchain
-      uses: dtolnay/rust-toolchain@4cda84d5c5c54efe2404f9d843567869ab1699d4 # stable
+      uses: dtolnay/rust-toolchain@e3de266d830a87de7ef0d2a8fd0427848d6e58f1 # stable
       with:
         components: rustfmt, clippy
 
@@ -83,19 +83,20 @@ jobs:
     - name: Run clippy
       run: cargo clippy --all-targets --all-features --locked -- -D warnings
 
-  # ARC-026: enforce the declared MSRV (Cargo.toml `rust-version = "1.93"`).
+  # ARC-026: enforce the declared MSRV (Cargo.toml `rust-version = "1.100"`).
   # Uses the exact Rust version, not @stable, so a newer toolchain cannot
   # silently introduce APIs unavailable at the declared MSRV.
   msrv:
-    name: MSRV (1.93)
+    name: MSRV (1.100)
     runs-on: ubuntu-latest
     timeout-minutes: 15
 
     steps:
-    - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+    - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
 
-    - name: Install Rust 1.93.0 (declared MSRV)
-      uses: dtolnay/rust-toolchain@1.93.0
+    - name: Install Rust 1.100.0 (declared MSRV)
+      # Pinned to the head of dtolnay/rust-toolchain branch 1.100.0 (ARC-031 / SEC-008).
+      uses: dtolnay/rust-toolchain@fb72c7dba8678c49f2203198a77b99871dcab9f6
 
     - name: Install Linux dependencies
       run: |
@@ -111,11 +112,11 @@ jobs:
     timeout-minutes: 10
 
     steps:
-    - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+    - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
 
     - name: Install cargo-audit
-      # Pinned to commit SHA of taiki-e/install-action v2.84.0 (ARC-031 / SEC-008).
-      uses: taiki-e/install-action@a6b2e2dcd845ddd7f509ce4f3ed3d922b80cc5d9
+      # Pinned to commit SHA of taiki-e/install-action v2.91.3 (ARC-031 / SEC-008).
+      uses: taiki-e/install-action@501bf3595e5fdb7b77ce4ef5d2296dfecfe6602c
       with:
         tool: cargo-audit
 

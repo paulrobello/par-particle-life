@@ -64,6 +64,7 @@ impl GpuContext {
                 power_preference: wgpu::PowerPreference::HighPerformance,
                 compatible_surface: Some(&surface),
                 force_fallback_adapter: false,
+                apply_limit_buckets: false,
             })
             .await
             .context("Failed to find a suitable GPU adapter")?;
@@ -107,6 +108,7 @@ impl GpuContext {
             alpha_mode: surface_caps.alpha_modes[0],
             view_formats: vec![],
             desired_maximum_frame_latency: 2,
+            color_space: wgpu::SurfaceColorSpace::Auto,
         };
 
         surface.configure(&device, &surface_config);
@@ -338,8 +340,11 @@ impl GpuContext {
             return None;
         }
 
-        // Read the pixel data
-        let data = buffer_slice.get_mapped_range();
+        // Read the pixel data. wgpu 30: get_mapped_range reports a MapRangeError
+        // instead of panicking; the map_async verdict was already checked above.
+        let data = buffer_slice
+            .get_mapped_range()
+            .expect("screenshot staging buffer mapped after a successful map_async");
 
         // Remove row padding and convert to image
         let mut pixels = Vec::with_capacity((width * height * bytes_per_pixel) as usize);

@@ -3,7 +3,7 @@
 [![Crates.io](https://img.shields.io/crates/v/par-particle-life)](https://crates.io/crates/par-particle-life)
 ![License](https://img.shields.io/badge/license-AGPL--3.0--or--later-blue.svg)
 ![Runs on Linux | macOS | Windows](https://img.shields.io/badge/runs%20on-Linux%20%7C%20macOS%20%7C%20Windows-blue)
-![Rust](https://img.shields.io/badge/rust-1.93%2B-orange.svg)
+![Rust](https://img.shields.io/badge/rust-1.100%2B-orange.svg)
 
 A high-performance, cross-platform GPU-accelerated particle life simulation built with Rust and WebGPU. Watch emergent life-like behaviors arise from simple particle interaction rules.
 
@@ -109,7 +109,7 @@ cargo install par-particle-life
 par-particle-life
 ```
 
-Requires Rust 1.93+. Install from [rustup.rs](https://rustup.rs/).
+Requires Rust 1.100+. Install from [rustup.rs](https://rustup.rs/).
 
 The published crate ships only the crate's build inputs: `src/`, the WGSL
 `shaders/` embedded at compile time, the embedded app icon, manifest,
@@ -224,7 +224,7 @@ Cross-platform compatibility through WebGPU (wgpu-rs).
 
 ## Technology
 
-- **Rust** 1.93+ - Core implementation
+- **Rust** 1.100+ - Core implementation
 - **wgpu** - Cross-platform GPU API (WebGPU)
 - **winit** - Window creation and event handling
 - **egui** - Immediate mode GUI

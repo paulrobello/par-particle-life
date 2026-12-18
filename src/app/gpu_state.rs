@@ -329,7 +329,10 @@ impl GpuState {
             return;
         }
 
-        let data = slice.get_mapped_range();
+        // wgpu 30: get_mapped_range reports a MapRangeError instead of panicking.
+        let data = slice
+            .get_mapped_range()
+            .expect("timestamp resolve buffer mapped after a successful map_async");
         let timestamps: &[u64] = cast_slice(&data);
 
         let mut pass_ms = Vec::with_capacity(self.timestamp_labels.len());

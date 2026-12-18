@@ -8,7 +8,7 @@ description = "GPU-accelerated particle life simulation in Rust"
 repository = "https://github.com/paulrobello/par-particle-life"
 keywords = ["simulation", "particles", "gpu", "wgpu", "egui"]
 categories = ["simulation", "graphics", "visualization"]
-rust-version = "1.93"
+rust-version = "1.100"
 # Only what the crate builds from (src/, the shaders it embeds with
 # include_str!, the icon it embeds with include_bytes!) plus its license text.
 # Without this list cargo packages every git-tracked file: workflows, hook
@@ -17,16 +17,19 @@ include = ["src/**", "shaders/**", "assets/icon.png", "LICENSE"]
 
 [dependencies]
 # GPU/Graphics
-wgpu = "29"
+# wgpu 31 cannot serve this crate: egui-wgpu 0.38 requires wgpu 30 and the
+# two majors cannot mix (Device/Queue types would be distinct). 30 is the
+# ceiling under the current egui stack.
+wgpu = "30"
 winit = "0.30"
 
 # GUI
-egui = "0.34"
-egui-wgpu = "0.34"
-egui-winit = "0.34"
+egui = "0.38"
+egui-wgpu = "0.38"
+egui-winit = "0.38"
 
 # Math and utilities
-glam = { version = "0.32", features = ["serde"] }
+glam = { version = "0.34", features = ["serde"] }
 bytemuck = { version = "1.25", features = ["derive"] }
 rand = "0.10"
 rand_chacha = "0.10"
@@ -34,10 +37,9 @@ rand_chacha = "0.10"
 # Serialization
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"
-toml = "1"
 
 # Async/threading
-pollster = "0.4"
+pollster = "1"
 rayon = "1.12"
 crossbeam-channel = "0.5"
 
@@ -51,13 +53,13 @@ clap = { version = "4", features = ["derive"] }
 # Image export
 image = "0.25"
 gif = "0.14"
-color_quant = "1.1"
+color_quant = "2"
 
 # Date/time for screenshots
 chrono = "0.4"
 
 # File system utilities
-dirs = "6"
+dirs = "7"
 open = "5"
 half = { version = "2", features = ["bytemuck"] }
 

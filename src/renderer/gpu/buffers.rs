@@ -965,9 +965,13 @@ impl SimulationBuffers {
         rx.recv().unwrap().unwrap();
         rx.recv().unwrap().unwrap();
 
-        // Read the data
-        let data_pos = slice_pos.get_mapped_range();
-        let data_vel = slice_vel.get_mapped_range();
+        // wgpu 30: get_mapped_range reports a MapRangeError instead of panicking.
+        let data_pos = slice_pos
+            .get_mapped_range()
+            .expect("particle buffer mapped after a successful map_async");
+        let data_vel = slice_vel
+            .get_mapped_range()
+            .expect("velocity buffer mapped after a successful map_async");
 
         let pos_types: &[ParticlePosType] = bytemuck::cast_slice(&data_pos);
         let mut particles = Vec::with_capacity(num);
@@ -1190,7 +1194,9 @@ impl SpatialHashBuffers {
         device.poll(wgpu::PollType::wait_indefinitely()).unwrap();
         rx.recv().unwrap().unwrap();
 
-        let data = buffer_slice.get_mapped_range();
+        let data = buffer_slice
+            .get_mapped_range()
+            .expect("staging buffer mapped after a successful map_async");
         let counts: Vec<u32> = bytemuck::cast_slice(&data).to_vec();
         drop(data);
         staging.unmap();

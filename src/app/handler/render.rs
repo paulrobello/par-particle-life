@@ -55,9 +55,10 @@ impl AppHandler {
         let egui_ctx = gpu.egui_ctx.clone();
         let raw_input = gpu.egui_state.take_egui_input(&gpu.context.window);
 
-        // Run egui - now we can access self freely
-        let full_output = egui_ctx.run_ui(raw_input, |ctx| {
-            self.draw_ui(ctx);
+        // Run egui - now we can access self freely. egui 0.38's run_ui hands the
+        // closure the root Ui; panels show inside it.
+        let full_output = egui_ctx.run_ui(raw_input, |ui| {
+            self.draw_ui(ui);
         });
 
         // Get gpu back
@@ -70,14 +71,17 @@ impl AppHandler {
             .egui_ctx
             .tessellate(full_output.shapes, full_output.pixels_per_point);
 
-        // Update egui textures
-        for (id, image_delta) in &full_output.textures_delta.set {
-            gpu.egui_renderer.update_texture(
-                &gpu.context.device,
-                &gpu.context.queue,
-                *id,
-                image_delta,
-            );
+        // Update egui textures. egui 0.38 groups each texture's deltas in a
+        // SmallVec and update_texture takes one ImageDelta at a time.
+        for (id, image_deltas) in &full_output.textures_delta.set {
+            for image_delta in image_deltas.iter() {
+                gpu.egui_renderer.update_texture(
+                    &gpu.context.device,
+                    &gpu.context.queue,
+                    *id,
+                    image_delta,
+                );
+            }
         }
 
         let screen_descriptor = egui_wgpu::ScreenDescriptor {
@@ -333,7 +337,8 @@ impl AppHandler {
             }
         }
 
-        frame.present();
+        // wgpu 30 moved SurfaceTexture::present to Queue::present.
+        gpu.context.queue.present(frame);
 
         // Safe to reconfigure surface now that the frame is dropped
         if let Some(vsync) = self.pending_vsync.take() {

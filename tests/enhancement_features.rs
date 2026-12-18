@@ -201,6 +201,7 @@ fn request_headless_wgpu_device() -> Option<(wgpu::Device, wgpu::Queue)> {
         power_preference: wgpu::PowerPreference::LowPower,
         compatible_surface: None,
         force_fallback_adapter: false,
+        apply_limit_buckets: false,
     })) {
         Ok(adapter) => adapter,
         Err(err) => {
@@ -251,7 +252,10 @@ fn read_sim_params_uniform(
     device.poll(wgpu::PollType::wait_indefinitely()).unwrap();
     rx.recv().unwrap().unwrap();
 
-    let mapped = slice.get_mapped_range();
+    // wgpu 30: get_mapped_range reports a MapRangeError instead of panicking.
+    let mapped = slice
+        .get_mapped_range()
+        .expect("staging buffer mapped after a successful map_async");
     let params = *bytemuck::from_bytes::<SimParamsUniform>(&mapped);
     drop(mapped);
     staging.unmap();

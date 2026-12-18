@@ -61,4 +61,4 @@ Each generator type (rules, colors, positions) has an enum with `all()` method r
 - Ask user for screenshots if needed - don't take them yourself
 - Video recording requires ffmpeg (MP4/WebM/GIF formats)
 - Presets stored in platform-specific app data directory
-- Rust 1.93+ required (edition 2024)
+- Rust 1.100+ required (edition 2024)

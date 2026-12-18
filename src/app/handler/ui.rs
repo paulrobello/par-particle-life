@@ -27,20 +27,17 @@ fn open_in_file_manager(path: impl AsRef<std::path::Path>) {
 }
 
 impl AppHandler {
-    pub(crate) fn draw_ui(&mut self, ctx: &egui::Context) {
+    pub(crate) fn draw_ui(&mut self, ui: &mut egui::Ui) {
         if !self.show_ui {
             return;
         }
 
-        // `Panel::show(ctx, ...)` is egui-deprecated in favor of `show_inside(ui, ...)`,
-        // but `show_inside` requires a parent `Ui` that does not exist for a root panel.
-        // `SidePanel` is *also* deprecated (it is a type alias for `Panel`); the audit's
-        // ARC-035 recommendation to migrate to `SidePanel::left` is the wrong direction.
-        #[allow(deprecated)]
+        // egui 0.38: panels render inside the root Ui yielded by
+        // Context::run_ui; the Context-level `show(ctx, ...)` was removed.
         egui::Panel::left("controls")
             .default_size(280.0)
             .resizable(true)
-            .show(ctx, |ui| {
+            .show(ui, |ui| {
                 egui::ScrollArea::vertical().show(ui, |ui| {
                     self.draw_header_stats(ui);
                     self.draw_playback_controls(ui);
@@ -97,6 +94,7 @@ impl AppHandler {
                 });
             });
 
+        let ctx = ui.ctx();
         self.paint_obstacle_overlays(ctx);
 
         // Store the panel's right edge in screen pixels for cursor tracking.
@@ -264,7 +262,7 @@ impl AppHandler {
 
         let painter = ctx.layer_painter(egui::LayerId::new(
             egui::Order::Foreground,
-            egui::Id::new("obstacles"),
+            egui::Id::unique("obstacles"),
         ));
 
         let screen_size = self

@@ -29,8 +29,9 @@ Audit-driven remediation pass. No user-facing API additions; the changes below a
 - Config persistence unified through `App::snapshot_config()` / `App::apply_config()`; the close handler, preset-apply, and reset paths all funnel through these instead of hand-maintained field-by-field mirrors.
 - Preset-load path now runs `SimulationConfig::validate()` plus a matrix-shape check before assigning into live state.
 - `crates.io` publish step in `release.yml` no longer swallows failures with `continue-on-error`; success notifications are now gated on actual publish success.
-- `homebrew/Casks/par-particle-life.rb` bumped to 0.3.0; sha256 placeholders are rewritten by the `Publish Homebrew Cask (core)` workflow on every release.
+- `homebrew/Casks/par-particle-life.rb` bumped to 0.4.0; sha256 placeholders are rewritten by the `Publish Homebrew Cask (core)` workflow on every release.
 - MSRV documented as 1.93 (was incorrectly stated as 1.88 across README/CLAUDE).
+- Updated every direct dependency to latest: wgpu 29→30 (the ceiling under egui-wgpu 0.38, which requires wgpu 30; two wgpu majors cannot mix), egui/egui-wgpu/egui-winit 0.34→0.38, glam 0.32→0.34, pollster 0.4→1.0, color_quant 1.1→2.0, dirs 6→7; removed the unused `toml` dependency. MSRV raised 1.93→1.100 (manifest, clippy.toml, README, CLAUDE.md, CI MSRV job). GitHub Actions refs refreshed: checkout v7, upload-artifact v7.0.2, download-artifact v8.0.2, cache v6.1.0, install-action v2.91.3.
 
 ### Removed
 
