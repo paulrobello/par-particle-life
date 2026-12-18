@@ -38,11 +38,8 @@ make test         # cargo test
   - `boundary.rs` - Boundary mode implementations
   - `obstacle.rs` - Obstacle shapes and `ObstacleData`
   - `matrix_variation.rs` - Time-varying interaction matrices
-  - `game_of_life.rs` - Alternative simulation mode
 - **`src/generators/`** - Rules (34), colors (37), positions (31) generators + `custom`/`expression` (user JSON DSL)
 - **`src/renderer/gpu/`** - wgpu context, buffers, pipelines
-- **`src/ui/`** - UI helpers
-- **`src/utils/`** - Color and math utilities
 - **`src/video_recorder.rs`** - ffmpeg-based video recording
 - **`shaders/`** - WGSL compute and render shaders
 

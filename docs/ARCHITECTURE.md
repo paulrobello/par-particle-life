@@ -142,7 +142,6 @@ src/
 │   ├── boundary.rs      # BoundaryMode implementations
 │   ├── obstacle.rs      # Obstacle, ObstacleShape, ObstacleData (MAX_OBSTACLES=16)
 │   ├── matrix_variation.rs  # Time-varying interaction matrices (Oscillate/Drift)
-│   └── game_of_life.rs  # Alternative simulation mode
 ├── generators/
 │   ├── mod.rs           # Generator exports
 │   ├── rules.rs         # 34 interaction matrix generators
@@ -162,12 +161,6 @@ src/
 │           ├── render.rs    # Particle visualization render pipelines
 │           ├── spatial.rs   # Spatial hashing optimization pipelines
 │           └── brush.rs     # Brush interaction pipelines (loads brush_force.wgsl)
-├── ui/
-│   └── mod.rs           # UI helpers
-├── utils/
-│   ├── mod.rs           # Utility exports
-│   ├── color.rs         # Color conversion utilities
-│   └── math.rs          # Math utilities
 └── video_recorder.rs    # ffmpeg-based video recording
 ```
 

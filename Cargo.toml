@@ -1,6 +1,6 @@
 [package]
 name = "par-particle-life"
-version = "0.3.0"
+version = "0.4.0"
 edition = "2024"
 authors = ["Paul Robello <paulrobello@gmail.com>"]
 license = "AGPL-3.0-or-later"
@@ -9,6 +9,11 @@ repository = "https://github.com/paulrobello/par-particle-life"
 keywords = ["simulation", "particles", "gpu", "wgpu", "egui"]
 categories = ["simulation", "graphics", "visualization"]
 rust-version = "1.93"
+# Only what the crate builds from (src/, the shaders it embeds with
+# include_str!, the icon it embeds with include_bytes!) plus its license text.
+# Without this list cargo packages every git-tracked file: workflows, hook
+# configs, screenshots, lint configs.
+include = ["src/**", "shaders/**", "assets/icon.png", "LICENSE"]
 
 [dependencies]
 # GPU/Graphics

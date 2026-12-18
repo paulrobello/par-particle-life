@@ -350,20 +350,15 @@ jobs:
           echo "version=$CARGO_VERSION" >> $GITHUB_OUTPUT
           echo "Cargo.toml version: $CARGO_VERSION"
 
-      - name: Check if version exists on crates.io
+      # The gate decides whether this version may publish: the script compares
+      # the packaged crate with the same version on crates.io and exits 1 —
+      # failing this job — when the version is already there with different
+      # content (a tree that moved on without a version bump). NEW and
+      # IDENTICAL exit 0 and leave exists=false / exists=true for the steps
+      # below: publish only when the version is new, skip when identical.
+      - name: Check the packaged crate against crates.io
         id: check_version
-        run: |
-          VERSION="${{ steps.version.outputs.version }}"
-          echo "Checking if version $VERSION exists on crates.io..."
-
-          # Search for the exact version
-          if cargo search par-particle-life --limit 1 | grep -q "par-particle-life = \"$VERSION\""; then
-            echo "exists=true" >> $GITHUB_OUTPUT
-            echo "Warning: Version $VERSION already exists on crates.io"
-          else
-            echo "exists=false" >> $GITHUB_OUTPUT
-            echo "Version $VERSION not found on crates.io, proceeding with publish"
-          fi
+        run: python3 scripts/check_published_crate.py
 
       # ARC-050: a release cannot ship lint regressions — fail fast on
       # formatting or clippy violations before publish.

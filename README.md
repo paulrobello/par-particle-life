@@ -111,6 +111,10 @@ par-particle-life
 
 Requires Rust 1.93+. Install from [rustup.rs](https://rustup.rs/).
 
+The published crate ships only the crate's build inputs: `src/`, the WGSL
+`shaders/` embedded at compile time, the embedded app icon, manifest,
+lockfile, README and license — no repository tooling, docs or screenshots.
+
 ### Pre-built Binaries
 
 Download pre-compiled binaries from the [GitHub Releases](https://github.com/paulrobello/par-particle-life/releases) page:

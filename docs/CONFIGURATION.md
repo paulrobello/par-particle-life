@@ -229,7 +229,6 @@ graph LR
 
 | Parameter | Default | Range | Description |
 |-----------|---------|-------|-------------|
-| `use_spatial_hash` | true | bool | Enable O(n*k) optimization |
 | `spatial_hash_cell_size` | 64.0 | > 0 | Grid cell size |
 
 > **Note:** Cell size must be >= maximum interaction radius for correct physics.

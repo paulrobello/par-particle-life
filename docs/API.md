@@ -195,7 +195,6 @@ pub struct SimulationConfig {
     pub glow_intensity: f32,
     pub glow_size: f32,
     pub glow_steepness: f32,
-    pub use_spatial_hash: bool,             // forced true each frame; retained for schema compat
     pub spatial_hash_cell_size: f32,
     pub max_bin_density: f32,               // 0.2.0+
     pub neighbor_budget: u32,               // 0.2.0+ (0 = unlimited)

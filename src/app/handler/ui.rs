@@ -751,10 +751,9 @@ impl AppHandler {
         let origin = rect.min + egui::vec2(20.0, 20.0); // Offset for labels
 
         // Draw column labels (colors)
-        for j in 0..num_types {
+        for (j, &color) in self.app.colors.iter().take(num_types).enumerate() {
             let x = origin.x + (j as f32) * (cell_size + spacing) + cell_size / 2.0;
             let y = origin.y - 10.0;
-            let color = self.app.colors[j];
             let egui_color = egui::Color32::from_rgba_unmultiplied(
                 (color[0] * 255.0) as u8,
                 (color[1] * 255.0) as u8,
@@ -765,10 +764,9 @@ impl AppHandler {
         }
 
         // Draw row labels (colors)
-        for i in 0..num_types {
+        for (i, &color) in self.app.colors.iter().take(num_types).enumerate() {
             let x = origin.x - 10.0;
             let y = origin.y + (i as f32) * (cell_size + spacing) + cell_size / 2.0;
-            let color = self.app.colors[i];
             let egui_color = egui::Color32::from_rgba_unmultiplied(
                 (color[0] * 255.0) as u8,
                 (color[1] * 255.0) as u8,

@@ -282,12 +282,8 @@ impl RadiusMatrix {
 
     /// Set the same radius range for all type pairs.
     pub fn set_uniform(&mut self, min: f32, max: f32) {
-        for val in &mut self.min_radius {
-            *val = min;
-        }
-        for val in &mut self.max_radius {
-            *val = max;
-        }
+        self.min_radius.fill(min);
+        self.max_radius.fill(max);
     }
 
     /// Get the maximum radius value in the matrix (for spatial hash sizing).

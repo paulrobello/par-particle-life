@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.4.0]
+
 Audit-driven remediation pass. No user-facing API additions; the changes below are correctness, hardening, and documentation.
 
 ### Added
@@ -17,6 +19,8 @@ Audit-driven remediation pass. No user-facing API additions; the changes below a
 - NaN/Infinity validation on custom-generator matrix output (surfaces the offending `(i, j)` cell instead of silently poisoning the GPU compute shader).
 - `SpatialHash::build` integer-overflow clamp on the grid bounds.
 - Homebrew cask README documenting the release-time regeneration flow.
+- Packaging gate `scripts/check_published_crate.py`: the release workflows compare the packaged crate with the same version on crates.io and fail the release when they differ, so a tree that moved on without a version bump can no longer skip publishing while crates.io keeps stale content. Publish proceeds only when the version is new or byte-identical to the registry.
+- Crate `include` allowlist: the published package now ships only `src/`, the WGSL `shaders/` embedded at compile time, the embedded app icon, manifest, lockfile, README and license — the 0.3.0 package carried 49 non-build files (workflows, agent hook configs, lint configs, docs, screenshots, a Makefile).
 - Documentation: `--reset-config` CLI flag, generator counts corrected to 34/37/31, F5/F11/F12 key bindings corrected, SimParams byte-layout corrected, `Particle` and `RadiusMatrix` API signatures corrected, `App`/`AppHandler` split documented, custom-generator DSL section added.
 
 ### Changed

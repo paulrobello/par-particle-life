@@ -6,7 +6,7 @@ arch arm: "aarch64", intel: "x86_64"
 # release, computing the real sha256 from the just-uploaded macOS zip assets
 # and replacing both `version` and the `sha256 arm:/intel:` pairs. Do not edit
 # them by hand unless you are intentionally cutting a manual release.
-version "0.3.0"
+version "0.4.0"
 sha256 arm:   "0000000000000000000000000000000000000000000000000000000000000000",
        intel: "0000000000000000000000000000000000000000000000000000000000000000"
 
